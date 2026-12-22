@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — pma-rclone-oracle</title>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy — pma-rclone-oracle</h1>
+    <p>Last updated: December 22, 2026</p>
+
+    <h2>Overview</h2>
+    <p>
+      pma-rclone-oracle is a private, single-user backup and verification utility
+      operated by its owner on owner-controlled infrastructure. It is not offered
+      for public sign-up.
+    </p>
+
+    <h2>Google API Scope and Data Accessed</h2>
+    <p>
+      pma-rclone-oracle requests the Google Drive OAuth scope
+      <code>https://www.googleapis.com/auth/drive</code>. Full Drive scope is
+      requested so the utility can read previously uploaded backup files created
+      under a different OAuth client ID; Google's <code>drive.file</code> scope does
+      not expose files created by another client ID. It does not request Gmail,
+      Calendar, or Contacts scopes.
+    </p>
+    <p>
+      In configuration, the utility targets a single backup folder via
+      <code>root_folder_id</code> and works with archive files, per-hour metadata
+      sidecar files, and a SQLite backup index file. Because
+      <code>root_folder_id</code> is a client-side setting, the granted OAuth scope
+      itself applies more broadly to Google Drive.
+    </p>
+
+    <h2>How Google Drive Data Is Used</h2>
+    <ul>
+      <li>Uploading backup archives and metadata files via <code>rclone copy</code> and <code>rclone copyto</code>.</li>
+      <li>Listing folder metadata (names, sizes, timestamps, and MD5 checksums) via <code>rclone lsjson</code>.</li>
+      <li>Reading backup files back via <code>rclone cat</code> to verify integrity.</li>
+      <li>The backup and verification scripts do not invoke <code>rclone</code> delete, purge, move, or remove-directory commands.</li>
+    </ul>
+
+    <h2>Storage and Credentials</h2>
+    <p>
+      Backup files are stored in the owner's Google Drive. Verification reads backup
+      files into a temporary directory on the owner's host. OAuth credentials and
+      refresh tokens are stored locally in the owner's <code>rclone</code>
+      configuration file on the host.
+    </p>
+
+    <h2>Data Sharing, Advertising, and AI</h2>
+    <p>
+      Under this owner-operated policy, Google Drive data accessed by
+      pma-rclone-oracle is not sold, used for advertising, or used to train
+      generalized AI/ML models, and is not transferred to third parties except as
+      needed to operate the owner's backup in Google Drive.
+    </p>
+
+    <h2>Google API Services User Data Policy</h2>
+    <p>
+      pma-rclone-oracle's use and transfer of information received from Google APIs
+      to any other app will adhere to the
+      <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+      including the Limited Use requirements.
+    </p>
+
+    <h2>Revocation and Deletion</h2>
+    <p>
+      OAuth access can be revoked at any time at
+      <a href="https://myaccount.google.com/permissions">Google Account permissions</a>.
+      Backup files in Google Drive and local OAuth credentials are controlled
+      directly by the owner and can be removed at any time.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      For questions about this utility or policy, contact
+      <a href="mailto:sharathchinku13@gmail.com">sharathchinku13@gmail.com</a>.
+    </p>
+  </main>
+</body>
+</html>
